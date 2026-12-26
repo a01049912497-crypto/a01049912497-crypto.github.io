@@ -1,0 +1,296 @@
+/* =====================================================================
+   땅끝 청년어부 무료 계산기 모음 (허브) — 땅끝 청년어부 생존 노트
+   스틸블루 #5B89A8 · 연한 테두리 #E5EAF0 · 화이트 카드
+   모바일 390px 우선 · 외부 스크립트 0개
+   ===================================================================== */
+
+:root {
+  color-scheme: light;
+  --steel: #5B89A8;
+  --steel-dark: #3D6A87;
+  --steel-deep: #2E5570;
+  --steel-soft: #EAF2F8;
+  --line: #E5EAF0;
+  --bg: #F4F7FA;
+  --card: #FFFFFF;
+  --ink: #16232E;
+  --quiet: #3F5364;
+  --muted: #66798A;
+  --faint: #8A99A6;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(22, 35, 46, .04), 0 10px 26px rgba(22, 35, 46, .05);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  background-image: linear-gradient(180deg, #E5EEF5 0%, rgba(244, 247, 250, 0) 340px);
+  background-repeat: no-repeat;
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+a { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 3px solid rgba(91, 137, 168, .45);
+  outline-offset: 2px;
+}
+
+/* ---------- 상단 브랜드 ---------- */
+.topbar {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brand-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--steel-soft);
+  border: 1px solid #D6E4EF;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-name { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+.brand-sub { font-size: 11.5px; color: var(--muted); }
+
+/* ---------- 본문 틀 ---------- */
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px 28px;
+}
+
+.hero { padding: 18px 2px 18px; }
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--steel-dark);
+  background: var(--steel-soft);
+  border: 1px solid #D6E4EF;
+  border-radius: 999px;
+  padding: 5px 12px;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 8.4vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.hero-desc {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--steel-dark);
+  margin: 0 0 8px;
+  letter-spacing: -0.01em;
+}
+
+.hero-trust {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---------- 계산기 카드 3개 ---------- */
+.tools {
+  display: grid;
+  gap: 12px;
+}
+
+.tool-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+
+.tool-card:hover,
+.tool-card:active {
+  border-color: #BDD2E1;
+  box-shadow: 0 2px 4px rgba(22, 35, 46, .05), 0 14px 30px rgba(22, 35, 46, .08);
+}
+
+.tool-badge {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--steel-soft);
+  border: 1px solid #D6E4EF;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.tool-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tool-kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--steel);
+  letter-spacing: -0.01em;
+}
+
+.tool-title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.tool-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.tool-tags span {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #F7FAFC;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+
+.tool-go {
+  flex: none;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+/* ---------- 블로그 카드 ---------- */
+.blog-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F5FAFD 100%);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+}
+
+.blog-card:hover { border-color: #BDD2E1; }
+
+.blog-badge {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--steel-soft);
+  border: 1px solid #D6E4EF;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.blog-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.blog-body strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.blog-body small {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.blog-go {
+  flex: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--steel);
+}
+
+/* ---------- 푸터 ---------- */
+.site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 20px 40px;
+  text-align: center;
+}
+
+.disclaimer {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.footer-meta { margin: 0; font-size: 12px; color: var(--faint); }
+.footer-meta a { color: var(--steel-dark); font-weight: 600; }
+
+@media (min-width: 640px) {
+  .tool-card { padding: 22px 22px; gap: 16px; }
+  .tool-title { font-size: 18px; }
+  .tool-desc { font-size: 13.5px; }
+}
