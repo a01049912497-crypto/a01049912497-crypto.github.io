@@ -2,6 +2,14 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y04ZNLBHTT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-Y04ZNLBHTT');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>땅끝 청년어부 무료 계산기 모음 | 정부지원금·자동차세·축의금 정산</title>
   <meta name="description" content="땅끝 청년어부 생존 노트의 무료 웹 계산기 3종을 한곳에 모았습니다. 2027 정부지원금 계산기(실업급여·육아휴직·청년미래적금), 2027 자동차세·취등록세 감가 계산기, 결혼식 축의금·답례품 정산기. 가입 없음, 입력값은 기기 밖으로 나가지 않습니다.">
@@ -119,5 +127,18 @@
     <p class="disclaimer">모든 계산기는 참고용 모의 계산 결과이며, 실제 지급액·세액은 해당 기관의 심사 기준과 고지서로 확정됩니다.</p>
     <p class="footer-meta">기준일 2026. 12. 26 · 땅끝 청년어부 생존 노트 무료 계산기 · <a href="https://blog.naver.com/vinza99" target="_blank" rel="noopener noreferrer">블로그</a></p>
   </footer>
+
+  <script>
+    // 허브 → 계산기 카드 클릭 추적 (GA4 이벤트: tool_click)
+    document.addEventListener('click', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('a.tool-card') : null;
+      if (!el || typeof gtag !== 'function') return;
+      gtag('event', 'tool_click', {
+        link_url: el.href,
+        link_text: el.textContent.replace(/\s+/g, ' ').trim().slice(0, 80),
+        page_path: location.pathname
+      });
+    });
+  </script>
 </body>
 </html>

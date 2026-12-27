@@ -2,7 +2,7 @@
 
 - 저장소: `a01049912497-crypto/a01049912497-crypto.github.io` (Public · GitHub Pages 사용자 사이트)
 - 라이브: https://a01049912497-crypto.github.io/
-- 구성: `index.html` + `style.css` 정적 2파일, **외부 스크립트 0개**(JavaScript 없음), 서버비 0원.
+- 구성: `index.html` + `style.css` 정적 2파일 + head의 Google 태그(GA4 `G-Y04ZNLBHTT`, `https://www.googletagmanager.com/gtag/js?id=G-Y04ZNLBHTT`) 한 블록, 서버비 0원. 계산기 카드(`a.tool-card`) 클릭 시 GA4 `tool_click` 이벤트를 보낸다.
 
 ## 무엇을 하는 페이지인가
 
